@@ -1,0 +1,21 @@
+<?php
+
+namespace [namespace];
+
+use [piperNamespace]\Auth\Authenticate;
+use Idm\PiperLink\Contracts;
+use Idm\PiperLink\PiperLink;
+use Illuminate\Support\ServiceProvider;
+
+class PiperServiceProvider extends ServiceProvider
+{
+    public function register(): void
+    {
+        $this->app->singleton(PiperLink::class, function () {
+            $piperLink = new PiperLink(config_path('piper-link.json'));
+            $piperLink->bindSingleton(Contracts\IAuthenticatable::class, Authenticate::class);
+
+            return $piperLink;
+        });
+    }
+}

@@ -8,6 +8,13 @@
             "Idm\\LaravelPiperLink\\": "src/"
         }
     },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Idm\\LaravelPiperLink\\LaravelPiperLinkServiceProvider"
+            ]
+        }
+    },
     "authors": [
         {
             "name": "itDOTmedia",
@@ -15,7 +22,12 @@
         }
     ],
     "minimum-stability": "dev",
+    "prefer-stable": true,
     "require": {
+        "illuminate/contracts": "^12.0",
+        "illuminate/console": "^12.0",
+        "illuminate/http": "^12.0",
+        "spatie/laravel-package-tools": "^1.9",
         "itdotmedia/php-piper-link": "dev-master"
     }
 }

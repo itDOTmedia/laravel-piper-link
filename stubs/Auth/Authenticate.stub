@@ -1,0 +1,28 @@
+<?php
+
+namespace [namespace];
+
+use Idm\PiperLink\Contracts\IAuthenticatable;
+use Idm\PiperLink\Credentials\ApiKeyCredentials;
+use Idm\PiperLink\Credentials\BaseCredentials;
+use Idm\PiperLink\Exceptions\NotImplementedException;
+use Idm\PiperLink\Types\GrantType;
+
+class Authenticate implements IAuthenticatable
+{
+    public function authenticationMethods(): array
+    {
+        return [
+            GrantType::ApiKey,
+        ];
+    }
+
+    public function verifyCredentials(BaseCredentials $credentials): ?string
+    {
+        if (!$credentials instanceof ApiKeyCredentials) {
+            throw new NotImplementedException();
+        }
+
+        return hash_equals(env('PIPER_AUTH_KEY'), $credentials->key) ? 'Piper' : null;
+    }
+}

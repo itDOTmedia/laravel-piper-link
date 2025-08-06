@@ -1,0 +1,22 @@
+{
+    "mode": "live",
+    "root": "../public/",
+    "router": {
+        "path": "piper/"
+    },
+    "tokens": {
+        "access": {
+            "length": 512,
+            "expires": 172800
+        },
+        "refresh": {
+            "length": 512,
+            "expires": 2419200
+        },
+        "data-source": {
+            "class": "TokenFileSource",
+            "access-path": "../storage/app/piper/tokens/access",
+            "refresh-path": "../storage/app/piper/tokens/refresh"
+        }
+    }
+}
