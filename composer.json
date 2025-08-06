@@ -1,0 +1,21 @@
+{
+    "name": "itdotmedia/laravel-piper-link",
+    "description": "Add support for the piper API to your Laravel project.",
+    "type": "library",
+    "license": "proprietary",
+    "autoload": {
+        "psr-4": {
+            "Idm\\LaravelPiperLink\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "itDOTmedia",
+            "email": "t.dietze@itdotmedia.de"
+        }
+    ],
+    "minimum-stability": "dev",
+    "require": {
+        "itdotmedia/php-piper-link": "dev-master"
+    }
+}
