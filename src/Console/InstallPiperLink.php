@@ -31,8 +31,8 @@ class InstallPiperLink extends Command
         $this->line("Adding Classes...");
         $stubsPath = __DIR__ . "/../../stubs";
         $stubNamespaces = [
-            'Auth/Authenticate.stub' => "{$piperNamespace}\\Auth",
-            'Providers/PiperServiceProvider.stub' => "App\\Providers",
+            // 'Auth/Authenticate.stub' => "{$piperNamespace}\\Auth",
+            // 'Providers/PiperServiceProvider.stub' => "App\\Providers",
         ];
 
         foreach ($stubNamespaces as $stub => $namespace) {
@@ -47,11 +47,12 @@ class InstallPiperLink extends Command
             File::put($classPath, $parser->generateStubContent());
         }
 
-        // $this->line("Create token storage...");
-        // File::makeDirectory(storage_path('app/piper/tokens/access'));
-        // File::put(storage_path('app/piper/tokens/access/.gitignore'), $this->getGitIgnoreContent());
-        // File::makeDirectory(storage_path('app/piper/tokens/refresh'));
-        // File::put(storage_path('app/piper/tokens/refresh/.gitignore'), $this->getGitIgnoreContent());
+        $this->line("Create token storage...");
+        $tokenDir = storage_path('app/piper/tokens');
+        File::makeDirectory(path: "{$tokenDir}/access", recursive: true, force: true);
+        File::put("{$tokenDir}/access/.gitignore", $this->getGitIgnoreContent());
+        File::makeDirectory(path: "{$tokenDir}/refresh", recursive: true, force: true);
+        File::put("{$tokenDir}/refresh/.gitignore", $this->getGitIgnoreContent());
 
         $this->info("Installed PiperLink.");
     }
