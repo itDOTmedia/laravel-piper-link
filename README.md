@@ -37,4 +37,4 @@ Piper logs in with the API key and receives an access token (2 days) and a refre
 
 ## Docs
 
-[`docs/`](docs) is synced to the Outline wiki by [`.github/workflows/docs.yml`](.github/workflows/docs.yml) on every push to `docs/**`. It is a copy of `outline-docs.yml` from [laravel-workflows](https://github.com/itDOTmedia/laravel-workflows), because public repositories cannot call workflows from that private repository. It needs the variables `OUTLINE_URL`, `OUTLINE_DOCUMENT` and the secret `OUTLINE_API_TOKEN`.
+[`docs/`](docs) is synced to the Outline wiki by [`.github/workflows/docs.yml`](.github/workflows/docs.yml) on every push to `docs/**`. It is a copy of `outline-docs.yml` from [laravel-workflows](https://github.com/itDOTmedia/laravel-workflows), because public repositories cannot call workflows from that private repository. It needs the repository secrets `OUTLINE_URL`, `OUTLINE_DOCUMENT` and `OUTLINE_API_TOKEN`: as secrets, the wiki URLs stay masked in the public Actions logs.
